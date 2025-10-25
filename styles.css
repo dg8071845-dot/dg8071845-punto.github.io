@@ -1,0 +1,121 @@
+/* RESET BÁSICO */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  background: #f2f2f2;
+  color: #333;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+/* HERO (encabezado grande con imagen) */
+.hero {
+  background: linear-gradient(rgba(11,59,140,.85), rgba(11,59,140,.85)),
+              url('img/fondo_umg.jpg') center/cover no-repeat;
+  color: #fff;
+  text-align: center;
+  padding: 120px 20px;
+}
+.hero h1 { font-size: 3rem; margin-bottom: 10px; animation: fadeInDown 1s ease; }
+.hero p  { font-size: 1.1rem; margin-bottom: 20px; animation: fadeInUp 1.2s ease; }
+
+.btn {
+  display: inline-block;
+  background: #f5b800;
+  color: #0b3b8c;
+  padding: 12px 24px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform .25s, background .25s;
+}
+.btn:hover { transform: translateY(-2px); background: #ffd84d; }
+
+/* MENÚ */
+.navbar {
+  background: #0b3b8c;
+  position: sticky; top: 0; z-index: 10;
+}
+.navbar ul {
+  display: flex; justify-content: center; gap: 22px;
+  list-style: none; padding: 12px 16px;
+}
+.navbar a {
+  color: #fff; text-decoration: none; font-weight: 700;
+  transition: color .25s;
+}
+.navbar a:hover { color: #f5b800; }
+
+/* SECCIONES */
+.section { padding: 72px 20px; text-align: center; }
+.section h2 {
+  color: #0b3b8c; font-size: 2rem; margin-bottom: 28px;
+  text-transform: uppercase; letter-spacing: .6px;
+}
+
+/* TARJETAS */
+.card, .card-grid .card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.1);
+  padding: 24px;
+  margin: 14px auto;
+  width: 92%; max-width: 960px;
+  transition: transform .35s ease, box-shadow .35s ease, opacity .6s ease;
+  /* Para animación al hacer scroll (se inicia escondida) */
+  opacity: 0; transform: translateY(30px);
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 10px 26px rgba(0,0,0,.16); }
+
+.list { text-align: left; margin-top: 12px; }
+.list li { margin: 6px 0; }
+
+/* GRID DE HERRAMIENTAS */
+.card-grid {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;
+}
+.card-grid .card { flex: 1 1 260px; max-width: 360px; }
+
+/* GALERÍA */
+.gallery {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
+}
+.gallery img {
+  width: 320px; height: auto; border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.2);
+  transition: transform .35s ease, opacity .6s ease;
+  /* Para animación al hacer scroll (se inicia escondida) */
+  opacity: 0; transform: translateY(30px);
+}
+.gallery img:hover { transform: scale(1.05); }
+
+/* FORMULARIO */
+.contact-form {
+  background: #fff; padding: 28px; border-radius: 16px;
+  max-width: 640px; margin: auto;
+  box-shadow: 0 6px 16px rgba(0,0,0,.1);
+  opacity: 0; transform: translateY(30px); transition: opacity .6s, transform .6s;
+}
+.contact-form input, .contact-form textarea {
+  width: 100%; padding: 12px; margin: 10px 0 14px;
+  border: 1px solid #ccc; border-radius: 10px; font-size: 1rem;
+}
+.contact-form button {
+  background: #0b3b8c; color: #fff; border: 0; padding: 12px 20px;
+  border-radius: 999px; font-weight: 700; cursor: pointer; transition: background .25s;
+}
+.contact-form button:hover { background: #f5b800; color: #0b3b8c; }
+
+/* FOOTER */
+footer { background: #0b3b8c; color: #fff; text-align: center; padding: 16px 0; }
+
+/* ANIMACIONES CLAVE */
+@keyframes fadeInDown { from{opacity:0; transform:translateY(-28px)} to{opacity:1; transform:translateY(0)} }
+@keyframes fadeInUp   { from{opacity:0; transform:translateY(28px)}  to{opacity:1; transform:translateY(0)} }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2.3rem; }
+  .card-grid { flex-direction: column; align-items: center; }
+}
